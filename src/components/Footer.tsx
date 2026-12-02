@@ -43,31 +43,14 @@ export const Footer: React.FC<FooterProps> = ({ locale, onOpenAdmin, onOpenMembe
               {t.footer.quickLinks}
             </div>
             <ul className="space-y-2">
-              <li>
-                <a href="#about" className="hover:text-white transition-colors">
-                  {t.nav.about}
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  {t.nav.services}
-                </a>
-              </li>
-              <li>
-                <a href="#plans" className="hover:text-white transition-colors">
-                  {t.nav.plans}
-                </a>
-              </li>
-              <li>
-                <a href="#trainers" className="hover:text-white transition-colors">
-                  {t.nav.trainers}
-                </a>
-              </li>
-              <li>
-                <a href="#schedule" className="hover:text-white transition-colors">
-                  {t.nav.schedule}
-                </a>
-              </li>
+              <li><a href="/" className="hover:text-white transition-colors">{locale === 'en' ? 'Home' : 'ہوم'}</a></li>
+              <li><a href="/about" className="hover:text-white transition-colors">{t.nav.about}</a></li>
+              <li><a href="/services" className="hover:text-white transition-colors">{t.nav.services}</a></li>
+              <li><a href="/plans" className="hover:text-white transition-colors">{t.nav.plans}</a></li>
+              <li><a href="/trainers" className="hover:text-white transition-colors">{t.nav.trainers}</a></li>
+              <li><a href="/schedule" className="hover:text-white transition-colors">{t.nav.schedule}</a></li>
+              <li><a href="/faq" className="hover:text-white transition-colors">{t.nav.faq}</a></li>
+              <li><a href="/contact" className="hover:text-white transition-colors">{t.nav.contact}</a></li>
             </ul>
           </div>
 
