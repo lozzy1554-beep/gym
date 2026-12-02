@@ -139,41 +139,23 @@ export default function App() {
 
       <PageTransition pageKey={locale} dir={locale === 'ur' ? -1 : 1}>
         <main>
-          {/* Hero Section with fx-grid and fx-scan */}
-          <Hero
-            locale={locale}
-            onOpenTrial={() => {
-              setPreselectedPlan(null);
-              setIsTrialOpen(true);
-            }}
-          />
-
-          {/* Facilities & Philosophy */}
-          <AboutFacilities locale={locale} />
-
-          {/* Specialized Services */}
-          <ServicesSection locale={locale} onSelectService={handleSelectService} />
-
-          {/* Membership Plans & Pricing */}
-          <PlansPricing locale={locale} onSelectPlan={handleSelectPlan} />
-
-          {/* Certified Trainers */}
-          <TrainersSection locale={locale} onBookTrainer={handleBookTrainer} />
-
-          {/* Interactive Timetable */}
-          <ScheduleSection locale={locale} onBookingConfirmed={handleBookingConfirmed} />
-
-          {/* Member Testimonials & Real Milestones */}
-          <TestimonialsSection locale={locale} />
-
-          {/* Gym Gallery with Lightbox */}
-          <GallerySection locale={locale} />
-
-          {/* Searchable FAQ Accordion */}
-          <FaqSection locale={locale} />
-
-          {/* Location, Hours & Direct Contact Form */}
-          <ContactSection locale={locale} onInquirySubmitted={handleInquirySubmitted} />
+          {(() => {
+            const page = window.location.pathname.replace(/\\/+$/, '') || '/';
+            const home = page === '/';
+            if (page === '/about') return <AboutFacilities locale={locale} />;
+            if (page === '/services') return <ServicesSection locale={locale} onSelectService={handleSelectService} />;
+            if (page === '/plans') return <PlansPricing locale={locale} onSelectPlan={handleSelectPlan} />;
+            if (page === '/trainers') return <TrainersSection locale={locale} onBookTrainer={handleBookTrainer} />;
+            if (page === '/schedule') return <ScheduleSection locale={locale} onBookingConfirmed={handleBookingConfirmed} />;
+            if (page === '/faq') return <FaqSection locale={locale} />;
+            if (page === '/contact') return <ContactSection locale={locale} onInquirySubmitted={handleInquirySubmitted} />;
+            if (home) return <>
+              <Hero locale={locale} onOpenTrial={() => { setPreselectedPlan(null); setIsTrialOpen(true); }} />
+              <TestimonialsSection locale={locale} />
+              <GallerySection locale={locale} />
+            </>;
+            return <Hero locale={locale} onOpenTrial={() => { setPreselectedPlan(null); setIsTrialOpen(true); }} />;
+          })()}
         </main>
       </PageTransition>
 
