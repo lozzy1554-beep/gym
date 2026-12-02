@@ -28,13 +28,14 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const navLinks = [
-    { href: '#about', label: t.nav.about },
-    { href: '#services', label: t.nav.services },
-    { href: '#plans', label: t.nav.plans },
-    { href: '#trainers', label: t.nav.trainers },
-    { href: '#schedule', label: t.nav.schedule },
-    { href: '#faq', label: t.nav.faq },
-    { href: '#contact', label: t.nav.contact },
+    { href: '/', label: locale === 'en' ? 'Home' : 'ہوم' },
+    { href: '/about', label: t.nav.about },
+    { href: '/services', label: t.nav.services },
+    { href: '/plans', label: t.nav.plans },
+    { href: '/trainers', label: t.nav.trainers },
+    { href: '/schedule', label: t.nav.schedule },
+    { href: '/faq', label: t.nav.faq },
+    { href: '/contact', label: t.nav.contact },
   ];
 
   return (
