@@ -105,7 +105,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ locale }) => {
           </p>
           <FxButton
             kind="primary"
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            href="/contact"
             className="!px-7 !py-3.5 !rounded-xl text-xs font-bold uppercase tracking-wider"
           >
             <MessageCircle className="w-4 h-4" />
