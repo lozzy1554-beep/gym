@@ -66,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({ locale, onOpenTrial }) => {
 
                 <FxButton
                   kind="outline"
-                  href="#plans"
+                  href="/plans"
                   className="!px-7 !py-4 text-sm sm:text-base font-semibold"
                 >
                   {t.hero.ctaJoin}
