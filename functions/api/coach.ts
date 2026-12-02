@@ -36,13 +36,13 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     // Try the configured model first, then a lightweight fallback if the model
     // is temporarily overloaded or unavailable for this API key.
     let upstream = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
       { method: 'POST', headers, body: JSON.stringify(requestBody) },
     );
     if (!upstream.ok && upstream.status !== 401 && upstream.status !== 403) {
       console.warn('Primary Gemini model unavailable; trying fallback:', upstream.status);
       upstream = await fetch(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
         { method: 'POST', headers, body: JSON.stringify(requestBody) },
       );
     }
