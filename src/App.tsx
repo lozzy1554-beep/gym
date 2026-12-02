@@ -16,11 +16,9 @@ import { Footer } from './components/Footer';
 import { TrialBookingModal } from './components/TrialBookingModal';
 import { AdminAccess } from './components/AdminAccess';
 import { MemberDashboardModal } from './components/MemberDashboardModal';
-import { CoachAiDrawer } from './components/CoachAiDrawer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { CustomCursor } from './components/CustomCursor';
 import PageTransition from './components/motion/PageTransition';
-import { Bot, Sparkles } from 'lucide-react';
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() => {
@@ -50,7 +48,6 @@ export default function App() {
   const [preselectedPlan, setPreselectedPlan] = useState<MembershipPlan | null>(null);
   const [isAdminOpen, setIsAdminOpen] = useState(() => window.location.pathname.endsWith('/admin') || window.location.pathname.endsWith('/admin/'));
   const [isMemberOpen, setIsMemberOpen] = useState(false);
-  const [isCoachAiOpen, setIsCoachAiOpen] = useState(false);
 
   // Keep the dedicated /admin route in sync with browser navigation
   useEffect(() => {
@@ -190,28 +187,6 @@ export default function App() {
       {/* Floating WhatsApp Action Button with pulse rings */}
       <WhatsAppButton locale={locale} />
 
-      {/* Floating AI Coach Trigger */}
-      <button
-        onClick={() => setIsCoachAiOpen(true)}
-        type="button"
-        className="fixed bottom-6 start-6 z-40 flex items-center gap-2.5 bg-[#181B21] hover:bg-[#222630] border border-[#B6F500]/60 text-white px-4 py-3 rounded-full shadow-[0_4px_25px_rgba(0,0,0,0.6)] active:scale-95 transition-all group focus-visible:outline-2 focus-visible:outline-[#B6F500] cursor-pointer"
-        aria-label="Ask Titan AI Coach"
-        title="Ask Coach AI about lifting technique, splits, or diet"
-      >
-        <div className="w-6 h-6 rounded-full bg-[#B6F500]/20 text-[#B6F500] flex items-center justify-center">
-          <Bot className="w-4 h-4" />
-        </div>
-        <div className="text-start">
-          <div className="text-xs font-bold text-white flex items-center gap-1 leading-none">
-            <span>{locale === 'en' ? 'Ask Coach AI' : 'اے آئی کوچ سے پوچھیں'}</span>
-            <Sparkles className="w-3 h-3 text-[#B6F500]" />
-          </div>
-          <span className="text-[10px] text-[#A3A9B5] leading-none">
-            {locale === 'en' ? 'Workout & Diet' : 'ورزش و غذا'}
-          </span>
-        </div>
-      </button>
-
       {/* Modals */}
       <TrialBookingModal
         isOpen={isTrialOpen}
@@ -240,11 +215,6 @@ export default function App() {
         onCancelClass={handleCancelClass}
       />
 
-      <CoachAiDrawer
-        isOpen={isCoachAiOpen}
-        onClose={() => setIsCoachAiOpen(false)}
-        locale={locale}
-      />
     </div>
   );
 }
