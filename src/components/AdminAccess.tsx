@@ -80,7 +80,14 @@ export const AdminAccess: React.FC<AdminAccessProps> = (props) => {
     });
     setBusy(false);
     if (loginError) {
-      setError('Login nahi hua. Password check karein aur dobara koshish karein.');
+      const message = loginError.message?.toLowerCase() || '';
+      if (message.includes('invalid login credentials')) {
+        setError('Email ya password ghalat hai. Forgot password par click karke naya password set karein.');
+      } else if (message.includes('email not confirmed')) {
+        setError('Is email ki confirmation pending hai. Owner email confirm karna zaroori hai.');
+      } else {
+        setError(`Login error: ${loginError.message || 'Unknown error'}`);
+      }
       return;
     }
     if (data.user?.email?.toLowerCase() !== ADMIN_EMAIL) {
