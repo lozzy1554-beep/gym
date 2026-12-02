@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
           generationConfig: {
             thinkingConfig: { thinkingLevel: 'HIGH' },
           },
-        });
+        };
     const headers = {
       'Content-Type': 'application/json',
       'x-goog-api-key': env.GEMINI_API_KEY,
