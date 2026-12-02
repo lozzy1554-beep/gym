@@ -140,7 +140,7 @@ export default function App() {
       <PageTransition pageKey={locale} dir={locale === 'ur' ? -1 : 1}>
         <main>
           {(() => {
-            const page = window.location.pathname.replace(/\\/+$/, '') || '/';
+            const page = window.location.pathname.replace(/\/+$/, '') || '/';
             const home = page === '/';
             if (page === '/about') return <AboutFacilities locale={locale} />;
             if (page === '/services') return <ServicesSection locale={locale} onSelectService={handleSelectService} />;
